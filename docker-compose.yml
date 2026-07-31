@@ -1,0 +1,18 @@
+# Runs the layered pipeline in a container.
+# Usage:
+#   1. Place your train_test_network.csv in ./data/
+#   2. docker compose run --rm pipeline
+#
+# This containerises the single-process research pipeline as delivered.
+# It does NOT split device/gateway/cloud into three separate containers --
+# doing so would require a real message broker (e.g. MQTT/Kafka) between
+# them, which is listed as future work (see report Chapter 5). This
+# compose file satisfies the proposal's Phase 3 Docker requirement for
+# the artefact as actually built and evaluated.
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: ["--data", "../data/train_test_network.csv", "--contamination", "0.25"]
